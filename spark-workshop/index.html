@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- The Spark Cards page (#1040). Unlisted: nothing links here, it isn't in the sitemap, and search engines are asked to leave it out.
+     Unlisted isn't secret, so this public file holds no cards, names or addresses. Everything comes from the server after sign-in,
+     and the server decides who may see it. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://rnehrjdaruejuueztngc.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Spark Cards | WriteRiff</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f0e4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16142f" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../assets/fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="spark.css?v=1">
+<script src="../js/wr-config.js" defer></script>
+<script src="spark.js?v=1" defer></script>
+</head>
+<body>
+<noscript><p class="plain">This page needs JavaScript.</p></noscript>
+
+<main id="signin" class="signin" hidden>
+  <form id="signinForm" class="signin-card" method="post" novalidate>
+    <div class="mark" aria-hidden="true"></div>
+    <h1>Spark Cards</h1>
+    <p>Sign in with your WriteRiff account.</p>
+    <label>Email<input id="email" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label>Password<input id="password" name="password" type="password" autocomplete="current-password" required></label>
+    <p id="signinError" class="error" role="alert"></p>
+    <button class="primary" id="signinButton" type="submit">Sign In</button>
+  </form>
+</main>
+
+<div id="app" class="app" hidden>
+  <header class="top">
+    <button class="icon back" id="back" type="button" aria-label="All categories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span class="mark small" aria-hidden="true"></span>
+    <span class="brand">Spark Cards</span>
+    <button class="saved" id="saved" type="button"><i aria-hidden="true"></i><span id="savedText">Saved</span></button>
+    <button class="primary send" id="send" type="button"><span id="sendText">Send<span id="sendWho"></span></span><b id="sendCount" hidden></b></button>
+    <div class="menu-wrap">
+      <button class="icon" id="menuButton" type="button" aria-label="More" aria-haspopup="menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button>
+      <div class="menu" id="menu" role="menu" hidden>
+        <button type="button" role="menuitem" id="download">Download a Copy</button>
+        <button type="button" role="menuitem" id="signout">Sign Out</button>
+      </div>
+    </div>
+  </header>
+  <div class="notice" id="notice" role="status" hidden><span id="noticeText"></span><button type="button" id="noticeButton" hidden></button><button type="button" class="icon" id="noticeClose" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="columns">
+    <nav class="side" id="side" aria-label="Categories"></nav>
+    <main class="page" id="page" tabindex="-1"></main>
+  </div>
+</div>
+
+<dialog id="table" class="table" aria-labelledby="tableTitle">
+  <h2 id="tableTitle">Try It</h2>
+  <p id="tableHint"></p>
+  <div class="hand" id="hand"></div>
+  <div class="table-buttons"><button class="primary" id="again" type="button">Deal Again</button><button class="quiet" id="closeTable" type="button">Done</button></div>
+</dialog>
+</body>
+</html>
